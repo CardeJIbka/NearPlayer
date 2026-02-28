@@ -1,0 +1,16 @@
+{
+  "title.nearplayer.settings": "Configuración de NearPlayer",
+  "label.nearplayer.radius": "Radio:",
+  "label.nearplayer.excluded": "Excluir jugador:",
+  "button.nearplayer.mod.on": "Mod: ACTIVADO",
+  "button.nearplayer.mod.off": "Mod: DESACTIVADO",
+  "button.nearplayer.equipment.on": "Equipo: ACTIVADO",
+  "button.nearplayer.equipment.off": "Equipo: DESACTIVADO",
+  "button.nearplayer.arrows.on": "Flechas: ACTIVADO",
+  "button.nearplayer.arrows.off": "Flechas: DESACTIVADO",
+  "button.nearplayer.save": "Guardar",
+  "button.nearplayer.cancel": "Cancelar",
+  "placeholder.nearplayer.radius": "Radio (10–500)",
+  "placeholder.nearplayer.excluded": "Excluir apodo",
+  "text.nearplayer.distance": "bloques"
+}

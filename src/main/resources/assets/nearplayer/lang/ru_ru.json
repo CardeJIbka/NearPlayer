@@ -1,0 +1,18 @@
+{
+  "title.nearplayer.settings": "Настройки NearPlayer",
+  "label.nearplayer.radius": "Радиус:",
+  "label.nearplayer.excluded": "Исключить игрока:",
+  "button.nearplayer.mod.on": "Мод: ВКЛ",
+  "button.nearplayer.mod.off": "Мод: ВЫКЛ",
+  "button.nearplayer.equipment.on": "Снаряжение: ВКЛ",
+  "button.nearplayer.equipment.off": "Снаряжение: ВЫКЛ",
+  "button.nearplayer.arrows.on": "Стрелки: ВКЛ",
+  "button.nearplayer.arrows.off": "Стрелки: ВЫКЛ",
+  "button.nearplayer.save": "Сохранить",
+  "button.nearplayer.cancel": "Отмена",
+  "placeholder.nearplayer.radius": "Радиус (10–500)",
+  "placeholder.nearplayer.excluded": "Исключить ник",
+  "text.nearplayer.distance": "блоков",
+  "category.nearplayer": "NearPlayer",
+  "key.nearplayer.opensettings": "Открыть настройки NearPlayer"
+}

@@ -1,0 +1,16 @@
+{
+  "title.nearplayer.settings": "Ustawienia NearPlayer",
+  "label.nearplayer.radius": "Zasięg:",
+  "label.nearplayer.excluded": "Wyklucz gracza:",
+  "button.nearplayer.mod.on": "Mod: WŁĄCZONY",
+  "button.nearplayer.mod.off": "Mod: WYŁĄCZONY",
+  "button.nearplayer.equipment.on": "Ekwipunek: WŁĄCZONY",
+  "button.nearplayer.equipment.off": "Ekwipunek: WYŁĄCZONY",
+  "button.nearplayer.arrows.on": "Strzałki: WŁĄCZONE",
+  "button.nearplayer.arrows.off": "Strzałki: WYŁĄCZONE",
+  "button.nearplayer.save": "Zapisz",
+  "button.nearplayer.cancel": "Anuluj",
+  "placeholder.nearplayer.radius": "Zasięg (10–500)",
+  "placeholder.nearplayer.excluded": "Wyklucz nick",
+  "text.nearplayer.distance": "bloków"
+}

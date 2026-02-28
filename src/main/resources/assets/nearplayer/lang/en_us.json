@@ -1,0 +1,18 @@
+{
+  "title.nearplayer.settings": "NearPlayer Settings",
+  "label.nearplayer.radius": "Radius:",
+  "label.nearplayer.excluded": "Exclude player:",
+  "button.nearplayer.mod.on": "Mod: ON",
+  "button.nearplayer.mod.off": "Mod: OFF",
+  "button.nearplayer.equipment.on": "Equipment: ON",
+  "button.nearplayer.equipment.off": "Equipment: OFF",
+  "button.nearplayer.arrows.on": "Arrows: ON",
+  "button.nearplayer.arrows.off": "Arrows: OFF",
+  "button.nearplayer.save": "Save",
+  "button.nearplayer.cancel": "Cancel",
+  "placeholder.nearplayer.radius": "Radius (10–500)",
+  "placeholder.nearplayer.excluded": "Exclude nickname",
+  "text.nearplayer.distance": "blocks",
+  "category.nearplayer": "NearPlayer",
+  "key.nearplayer.opensettings": "Open NearPlayer Settings"
+}

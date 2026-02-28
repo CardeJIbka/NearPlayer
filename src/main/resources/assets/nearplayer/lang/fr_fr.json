@@ -1,0 +1,18 @@
+{
+  "title.nearplayer.settings": "Paramètres NearPlayer",
+  "label.nearplayer.radius": "Rayon :",
+  "label.nearplayer.excluded": "Exclure le joueur :",
+  "button.nearplayer.mod.on": "Mod : ACTIVÉ",
+  "button.nearplayer.mod.off": "Mod : DÉSACTIVÉ",
+  "button.nearplayer.equipment.on": "Équipement : ACTIVÉ",
+  "button.nearplayer.equipment.off": "Équipement : DÉSACTIVÉ",
+  "button.nearplayer.arrows.on": "Flèches : ACTIVÉ",
+  "button.nearplayer.arrows.off": "Flèches : DÉSACTIVÉ",
+  "button.nearplayer.save": "Enregistrer",
+  "button.nearplayer.cancel": "Annuler",
+  "placeholder.nearplayer.radius": "Rayon (10–500)",
+  "placeholder.nearplayer.excluded": "Exclure le pseudo",
+  "text.nearplayer.distance": "blocs",
+  "category.nearplayer": "NearPlayer",
+  "key.nearplayer.opensettings": "Ouvrir les paramètres NearPlayer"
+}

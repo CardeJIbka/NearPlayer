@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "nearplayer",
+	"version": "${version}",
+	"name": "NearPlayer",
+	"description": "Displays distance to nearby players with equipment icons and direction arrows.",
+	"authors": ["CardeJIbka"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"cardejibka.nearplayer.NearplayerClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.4",
+		"fabric-api": "*",
+		"minecraft": ">=1.21 <=1.21.1",
+		"java": ">=21"
+	}
+}

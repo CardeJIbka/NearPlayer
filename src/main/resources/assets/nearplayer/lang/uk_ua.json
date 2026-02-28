@@ -1,0 +1,18 @@
+{
+  "title.nearplayer.settings": "Налаштування NearPlayer",
+  "label.nearplayer.radius": "Радіус:",
+  "label.nearplayer.excluded": "Виключити гравця:",
+  "button.nearplayer.mod.on": "Мод: УВІМК",
+  "button.nearplayer.mod.off": "Мод: ВИМК",
+  "button.nearplayer.equipment.on": "Обладнання: УВІМК",
+  "button.nearplayer.equipment.off": "Обладнання: ВИМК",
+  "button.nearplayer.arrows.on": "Стрілки: УВІМК",
+  "button.nearplayer.arrows.off": "Стрілки: ВИМК",
+  "button.nearplayer.save": "Зберегти",
+  "button.nearplayer.cancel": "Скасувати",
+  "placeholder.nearplayer.radius": "Радіус (10–500)",
+  "placeholder.nearplayer.excluded": "Виключити нік",
+  "text.nearplayer.distance": "блоків",
+  "category.nearplayer": "NearPlayer",
+  "key.nearplayer.opensettings": "Відкрити налаштування NearPlayer"
+}
