@@ -2,6 +2,7 @@ package cardejibka.nearplayer;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
@@ -124,16 +125,13 @@ public class NearPlayerHud implements HudRenderCallback {
                 context.getMatrices().scale(scale, scale, 1.0f);
 
                 context.drawTexture(
-                        arrowTexture,
+                        RenderLayer::getGuiTextured,          // ← это Function<Identifier, RenderLayer>
+                        arrowTexture,                         // Identifier твоей текстуры
                         -ARROW_SIZE / 2,
                         -ARROW_SIZE / 2,
-                        ARROW_SIZE,
-                        ARROW_SIZE,
-                        0, 0,
-                        ARROW_SIZE,
-                        ARROW_SIZE,
-                        ARROW_SIZE,
-                        ARROW_SIZE
+                        0, 0,                                 // u, v
+                        ARROW_SIZE, ARROW_SIZE,               // ширина/высота на экране
+                        ARROW_SIZE, ARROW_SIZE                // ширина/высота в текстуре
                 );
 
                 context.getMatrices().pop();
