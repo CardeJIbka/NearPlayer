@@ -3,6 +3,7 @@ package cardejibka.nearplayer;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderLayer;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
@@ -105,7 +106,9 @@ public class NearPlayerHud implements HudRenderCallback {
             for (PlayerEntity player : nearbyPlayers) {
                 Vec3d playerPos = player.getPos();
                 Vec3d clientPos = mc.player.getPos();
-                float yaw = mc.player.getYaw(tickCounter.getTickDelta(false));
+
+                float partialTick = tickCounter.getTickProgress(false);
+                float yaw = mc.player.getYaw(partialTick);
 
                 double deltaX = playerPos.x - clientPos.x;
                 double deltaZ = playerPos.z - clientPos.z;
@@ -120,18 +123,20 @@ public class NearPlayerHud implements HudRenderCallback {
 
                 context.getMatrices().push();
                 context.getMatrices().translate(arrowX, arrowY, 0);
-                context.getMatrices().multiply(new Quaternionf(0, 0, (float) Math.sin(Math.toRadians(angle / 2)), (float) Math.cos(Math.toRadians(angle / 2))));
+                context.getMatrices().multiply(new Quaternionf(0, 0,
+                        (float) Math.sin(Math.toRadians(angle / 2)),
+                        (float) Math.cos(Math.toRadians(angle / 2))));
+
                 float scale = DISPLAY_ARROW_SIZE / ARROW_SIZE;
                 context.getMatrices().scale(scale, scale, 1.0f);
 
                 context.drawTexture(
-                        RenderLayer::getGuiTextured,          // ← это Function<Identifier, RenderLayer>
-                        arrowTexture,                         // Identifier твоей текстуры
-                        -ARROW_SIZE / 2,
-                        -ARROW_SIZE / 2,
-                        0, 0,                                 // u, v
-                        ARROW_SIZE, ARROW_SIZE,               // ширина/высота на экране
-                        ARROW_SIZE, ARROW_SIZE                // ширина/высота в текстуре
+                        RenderLayer::getGuiTextured,
+                        arrowTexture,
+                        -ARROW_SIZE / 2, -ARROW_SIZE / 2,
+                        0, 0,
+                        ARROW_SIZE, ARROW_SIZE,
+                        ARROW_SIZE, ARROW_SIZE
                 );
 
                 context.getMatrices().pop();
@@ -140,11 +145,8 @@ public class NearPlayerHud implements HudRenderCallback {
 
         if (nearestPlayer != null) {
             Text playerNameText = nearestPlayer.getDisplayName();
-
             int blocks = (int) nearestDistance;
-
             Text unitText = Text.translatable("text.nearplayer.distance");
-
             Text distancePart = Text.literal(blocks + " ").append(unitText);
 
             Text displayText = Text.literal("")
@@ -166,11 +168,16 @@ public class NearPlayerHud implements HudRenderCallback {
 
                 List<ItemStack> equipment = new ArrayList<>();
                 List<ItemStack> armorItems = new ArrayList<>();
-                nearestPlayer.getArmorItems().forEach(armorItems::add);
+
+                armorItems.add(nearestPlayer.getEquippedStack(EquipmentSlot.FEET));
+                armorItems.add(nearestPlayer.getEquippedStack(EquipmentSlot.LEGS));
+                armorItems.add(nearestPlayer.getEquippedStack(EquipmentSlot.CHEST));
+                armorItems.add(nearestPlayer.getEquippedStack(EquipmentSlot.HEAD));
 
                 for (int i = armorItems.size() - 1; i >= 0; i--) {
                     equipment.add(armorItems.get(i));
                 }
+
                 equipment.add(nearestPlayer.getMainHandStack());
                 equipment.add(nearestPlayer.getOffHandStack());
 
@@ -180,6 +187,7 @@ public class NearPlayerHud implements HudRenderCallback {
 
                 for (int i = 0; i < 6; i++) {
                     int slotX = equipmentX + i * (slotWidth + slotSpacing);
+
                     context.fill(slotX - 1, equipmentY - 1, slotX + slotWidth + 1, equipmentY + slotHeight + 1, 0x80000000);
 
                     ItemStack stack = equipment.get(i);
