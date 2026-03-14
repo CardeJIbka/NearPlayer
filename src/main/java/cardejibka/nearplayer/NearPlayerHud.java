@@ -1,8 +1,8 @@
 package cardejibka.nearplayer;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderLayer;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -12,7 +12,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.client.render.RenderTickCounter;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import org.joml.Quaternionf;
+import org.joml.Matrix3x2fStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -102,6 +102,8 @@ public class NearPlayerHud implements HudRenderCallback {
         float centerX = screenWidth / 2.0f;
         float centerY = screenHeight / 2.0f;
 
+        Matrix3x2fStack matrices = context.getMatrices();
+
         if (showArrows) {
             for (PlayerEntity player : nearbyPlayers) {
                 Vec3d playerPos = player.getPos();
@@ -121,17 +123,14 @@ public class NearPlayerHud implements HudRenderCallback {
 
                 Identifier arrowTexture = (player == nearestPlayer) ? RED_ARROW : WHITE_ARROW;
 
-                context.getMatrices().push();
-                context.getMatrices().translate(arrowX, arrowY, 0);
-                context.getMatrices().multiply(new Quaternionf(0, 0,
-                        (float) Math.sin(Math.toRadians(angle / 2)),
-                        (float) Math.cos(Math.toRadians(angle / 2))));
-
+                matrices.pushMatrix();
+                matrices.translate(arrowX, arrowY);
+                matrices.rotate((float) Math.toRadians(angle));
                 float scale = DISPLAY_ARROW_SIZE / ARROW_SIZE;
-                context.getMatrices().scale(scale, scale, 1.0f);
+                matrices.scale(scale, scale);
 
                 context.drawTexture(
-                        RenderLayer::getGuiTextured,
+                        RenderPipelines.GUI_TEXTURED,
                         arrowTexture,
                         -ARROW_SIZE / 2, -ARROW_SIZE / 2,
                         0, 0,
@@ -139,7 +138,7 @@ public class NearPlayerHud implements HudRenderCallback {
                         ARROW_SIZE, ARROW_SIZE
                 );
 
-                context.getMatrices().pop();
+                matrices.popMatrix();
             }
         }
 
@@ -159,7 +158,8 @@ public class NearPlayerHud implements HudRenderCallback {
             int y = 5;
 
             context.fill(x - 2, y - 2, x + textWidth + 2, y + mc.textRenderer.fontHeight + 2, 0x80000000);
-            context.drawTextWithShadow(mc.textRenderer, displayText, x, y, 0xFFFFFF);
+
+            context.drawTextWithShadow(mc.textRenderer, displayText, x, y, 0xFFFFFFFF);
 
             if (showEquipment) {
                 int slotWidth = 16;
