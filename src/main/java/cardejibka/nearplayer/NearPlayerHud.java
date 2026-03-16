@@ -86,7 +86,8 @@ public class NearPlayerHud implements HudRenderCallback {
 
         for (PlayerEntity player : mc.world.getPlayers()) {
             if (player != mc.player && !player.getName().getString().equalsIgnoreCase(excludedPlayer)) {
-                double distance = mc.player.getPos().distanceTo(player.getPos());
+                double distance = mc.player.getLerpedPos(tickCounter.getTickProgress(false))
+                        .distanceTo(player.getLerpedPos(tickCounter.getTickProgress(false)));
                 if (distance <= detectionRadius) {
                     nearbyPlayers.add(player);
                     if (distance < nearestDistance) {
@@ -106,10 +107,11 @@ public class NearPlayerHud implements HudRenderCallback {
 
         if (showArrows) {
             for (PlayerEntity player : nearbyPlayers) {
-                Vec3d playerPos = player.getPos();
-                Vec3d clientPos = mc.player.getPos();
-
                 float partialTick = tickCounter.getTickProgress(false);
+
+                Vec3d playerPos = player.getLerpedPos(partialTick);
+                Vec3d clientPos = mc.player.getLerpedPos(partialTick);
+
                 float yaw = mc.player.getYaw(partialTick);
 
                 double deltaX = playerPos.x - clientPos.x;
