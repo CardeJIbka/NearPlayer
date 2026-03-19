@@ -1,20 +1,25 @@
 package cardejibka.nearplayer;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
+import net.minecraft.client.gui.widget.ClickableWidget;
+import net.minecraft.text.MutableText;
 
-public class ModernButton extends ButtonWidget {
+public class ModernButton extends ClickableWidget {
+
     private boolean toggled;
     private final boolean isToggle;
+    private final PressAction onPress;
 
-    public ModernButton(int x, int y, int width, int height, Text message, PressAction onPress) {
+    public ModernButton(int x, int y, int width, int height, MutableText message, PressAction onPress) {
         this(x, y, width, height, message, onPress, false);
     }
 
-    public ModernButton(int x, int y, int width, int height, Text message, PressAction onPress, boolean isToggle) {
-        super(x, y, width, height, message, onPress, DEFAULT_NARRATION_SUPPLIER);
+    public ModernButton(int x, int y, int width, int height, MutableText message, PressAction onPress, boolean isToggle) {
+        super(x, y, width, height, message);
+        this.onPress = onPress;
         this.isToggle = isToggle;
         this.toggled = false;
     }
@@ -34,11 +39,11 @@ public class ModernButton extends ButtonWidget {
         MinecraftClient client = MinecraftClient.getInstance();
         boolean hovered = this.isHovered();
 
-        int topColor = hovered ? 0xFF5A5A5A : 0xFF3A3A3A;
+        int topColor    = hovered ? 0xFF5A5A5A : 0xFF3A3A3A;
         int bottomColor = hovered ? 0xFF4A4A4A : 0xFF2A2A2A;
 
         if (isToggle && toggled) {
-            topColor = hovered ? 0xFF4A7A4A : 0xFF3A6A3A;
+            topColor    = hovered ? 0xFF4A7A4A : 0xFF3A6A3A;
             bottomColor = hovered ? 0xFF3A6A3A : 0xFF2A5A2A;
         }
 
@@ -54,7 +59,30 @@ public class ModernButton extends ButtonWidget {
         if (hovered) textColor = 0xFFFFFFDD;
 
         int textX = getX() + (width - client.textRenderer.getWidth(getMessage())) / 2;
-        int textY = getY() + (height - 8) / 2;
+        int textY = getY() + (height - 8) / 2 + 1; // +1 чтобы лучше центрировалось по вертикали
+
         context.drawTextWithShadow(client.textRenderer, getMessage(), textX, textY, textColor);
+    }
+
+    @Override
+    public void onClick(Click click, boolean doubled) {
+        if (this.isToggle) {
+            this.toggled = !this.toggled;
+        }
+        this.onPress.onPress(this);
+    }
+
+    @Override
+    public void playDownSound(net.minecraft.client.sound.SoundManager soundManager) {
+    }
+
+    @Override
+    protected void appendClickableNarrations(NarrationMessageBuilder builder) {
+
+    }
+
+    @FunctionalInterface
+    public interface PressAction {
+        void onPress(ClickableWidget button);
     }
 }
