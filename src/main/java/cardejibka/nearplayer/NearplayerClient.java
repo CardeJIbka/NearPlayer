@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier; // добавлено
 import org.lwjgl.glfw.GLFW;
 
 public class NearplayerClient implements ClientModInitializer {
-    private static final Category NEARPLAYER_CATEGORY = Category.create(Identifier.of("nearplayer", "category")); // добавлено
+    private static final Category NEARPLAYER_CATEGORY = Category.create(Identifier.of("nearplayer", "category"));
 
     private static KeyBinding openSettingsKey;
     private static NearPlayerHud hudInstance;

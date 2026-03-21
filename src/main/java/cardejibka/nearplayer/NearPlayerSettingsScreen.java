@@ -22,6 +22,9 @@ public class NearPlayerSettingsScreen extends Screen {
     private static final int LABEL_WIDTH = 120;
     private static final int FIELD_X_OFFSET = 130;
 
+    private static final int MIN_RADIUS = 10;
+    private static final int MAX_RADIUS = 500;
+
     public NearPlayerSettingsScreen(Screen parent, NearPlayerHud hud) {
         super(Text.translatable("title.nearplayer.settings"));
         this.parent = parent;
@@ -99,12 +102,21 @@ public class NearPlayerSettingsScreen extends Screen {
                 centerX + 60, startY + 195, 90, 24,
                 Text.translatable("button.nearplayer.save"),
                 btn -> {
+                    int rad;
                     try {
-                        int rad = Integer.parseInt(radiusField.getText().trim());
-                        if (rad >= 10 && rad <= 500) {
-                            hud.setDetectionRadius(rad);
-                        }
-                    } catch (NumberFormatException ignored) {}
+                        rad = Integer.parseInt(radiusField.getText().trim());
+                    } catch (NumberFormatException e) {
+                        rad = hud.getDetectionRadius();
+                    }
+
+                    // Применяем граничные значения
+                    if (rad < MIN_RADIUS) {
+                        rad = MIN_RADIUS;
+                    } else if (rad > MAX_RADIUS) {
+                        rad = MAX_RADIUS;
+                    }
+
+                    hud.setDetectionRadius(rad);
                     hud.setExcludedPlayer(excludedField.getText().trim());
                     client.setScreen(parent);
                 }

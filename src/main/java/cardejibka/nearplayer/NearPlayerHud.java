@@ -18,9 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NearPlayerHud implements HudRenderCallback {
-
     private final MinecraftClient mc = MinecraftClient.getInstance();
-
     private boolean enabled = true;
     private int detectionRadius = 100;
     private boolean showEquipment = true;
@@ -107,6 +105,8 @@ public class NearPlayerHud implements HudRenderCallback {
 
         if (showArrows) {
             for (PlayerEntity player : nearbyPlayers) {
+                if (player == nearestPlayer) continue;
+
                 float partialTick = tickCounter.getTickProgress(false);
 
                 Vec3d playerPos = player.getLerpedPos(partialTick);
@@ -123,8 +123,6 @@ public class NearPlayerHud implements HudRenderCallback {
                 float arrowX = centerX + arrowRadius * (float) Math.cos(Math.toRadians(angle));
                 float arrowY = centerY + arrowRadius * (float) Math.sin(Math.toRadians(angle));
 
-                Identifier arrowTexture = (player == nearestPlayer) ? RED_ARROW : WHITE_ARROW;
-
                 matrices.pushMatrix();
                 matrices.translate(arrowX, arrowY);
                 matrices.rotate((float) Math.toRadians(angle));
@@ -133,7 +131,7 @@ public class NearPlayerHud implements HudRenderCallback {
 
                 context.drawTexture(
                         RenderPipelines.GUI_TEXTURED,
-                        arrowTexture,
+                        WHITE_ARROW,
                         -ARROW_SIZE / 2, -ARROW_SIZE / 2,
                         0, 0,
                         ARROW_SIZE, ARROW_SIZE,
@@ -142,6 +140,41 @@ public class NearPlayerHud implements HudRenderCallback {
 
                 matrices.popMatrix();
             }
+        }
+
+        if (showArrows && nearestPlayer != null) {
+            float partialTick = tickCounter.getTickProgress(false);
+
+            Vec3d playerPos = nearestPlayer.getLerpedPos(partialTick);
+            Vec3d clientPos = mc.player.getLerpedPos(partialTick);
+
+            float yaw = mc.player.getYaw(partialTick);
+
+            double deltaX = playerPos.x - clientPos.x;
+            double deltaZ = playerPos.z - clientPos.z;
+
+            float angle = (float) Math.toDegrees(Math.atan2(deltaZ, deltaX)) - yaw + 180.0f;
+            angle = MathHelper.wrapDegrees(angle);
+
+            float arrowX = centerX + arrowRadius * (float) Math.cos(Math.toRadians(angle));
+            float arrowY = centerY + arrowRadius * (float) Math.sin(Math.toRadians(angle));
+
+            matrices.pushMatrix();
+            matrices.translate(arrowX, arrowY);
+            matrices.rotate((float) Math.toRadians(angle));
+            float scale = DISPLAY_ARROW_SIZE / ARROW_SIZE;
+            matrices.scale(scale, scale);
+
+            context.drawTexture(
+                    RenderPipelines.GUI_TEXTURED,
+                    RED_ARROW,
+                    -ARROW_SIZE / 2, -ARROW_SIZE / 2,
+                    0, 0,
+                    ARROW_SIZE, ARROW_SIZE,
+                    ARROW_SIZE, ARROW_SIZE
+            );
+
+            matrices.popMatrix();
         }
 
         if (nearestPlayer != null) {

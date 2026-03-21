@@ -13,6 +13,6 @@
   "placeholder.nearplayer.radius": "Радіус (10–500)",
   "placeholder.nearplayer.excluded": "Виключити нік",
   "text.nearplayer.distance": "блоків",
-  "category.nearplayer": "NearPlayer",
+  "key.category.nearplayer.category": "NearPlayer",
   "key.nearplayer.opensettings": "Відкрити налаштування NearPlayer"
 }

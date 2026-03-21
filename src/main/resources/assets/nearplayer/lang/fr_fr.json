@@ -13,6 +13,6 @@
   "placeholder.nearplayer.radius": "Rayon (10–500)",
   "placeholder.nearplayer.excluded": "Exclure le pseudo",
   "text.nearplayer.distance": "blocs",
-  "category.nearplayer": "NearPlayer",
+  "key.category.nearplayer.category": "NearPlayer",
   "key.nearplayer.opensettings": "Ouvrir les paramètres NearPlayer"
 }
